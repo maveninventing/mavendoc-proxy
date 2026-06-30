@@ -1,0 +1,31 @@
+# =====================================================================
+#  MavenDoc Proxy — configuração do Worker (wrangler.toml)
+# ---------------------------------------------------------------------
+#  Veja o passo a passo em cloudflare/MANUAL-CLOUDFLARE.md.
+# =====================================================================
+
+name = "mavendoc-proxy"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# --- Onde o Worker deve rodar (ROTAS) --------------------------------
+# Descomente e troque "seusite.com.br" pelo seu domínio. Isso faz o
+# Worker interceptar as URLs do seu site (ele só age nos .pdf).
+#
+# routes = [
+#   { pattern = "seusite.com.br/*", zone_name = "seusite.com.br" }
+# ]
+
+# --- Variáveis (texto comum) -----------------------------------------
+[vars]
+ENVIRONMENT  = "prod"     # "prod" (produção) ou "hlg" (homologação)
+FAILURE_MODE = "closed"   # "closed" (seguro, recomendado) ou "open"
+EXCEPTIONS   = ""         # caminhos sem anonimizar, ex.: "/publicos/,/modelos/"
+# SALT_SECRET = ""        # opcional: só se o seu serviço NÃO devolve o salt
+
+# --- Segredo (NÃO coloque a API KEY aqui!) ---------------------------
+# A API KEY é sensível. Configure-a como SECRET, fora deste arquivo:
+#
+#   npx wrangler secret put API_KEY
+#
+# (o terminal vai pedir para você colar a chave)

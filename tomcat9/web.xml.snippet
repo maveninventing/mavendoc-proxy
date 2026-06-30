@@ -1,0 +1,58 @@
+<!--
+  =====================================================================
+   MavenDoc Proxy — trecho para o web.xml (Tomcat 9)
+  ---------------------------------------------------------------------
+   Cole este bloco DENTRO da tag <web-app> ... </web-app> do seu
+   arquivo WEB-INF/web.xml.
+
+   Ajuste os valores em <param-value>:
+     - apiKey         : sua API KEY do MavenDoc (obrigatório)
+     - environment    : prod (produção) ou hlg (homologação)
+     - exceptions     : caminhos que NÃO devem ser anonimizados,
+                        separados por vírgula. Ex.: /publicos/,/modelos/
+     - failureMode    : closed (seguro, padrão) ou open
+     - saltSecret     : (opcional) só se o seu serviço NÃO devolve o salt
+     - cacheTtlSeconds: (opcional) tempo de cache. Padrão 43200 (12h)
+  =====================================================================
+-->
+
+<filter>
+    <filter-name>MavenDocProxyFilter</filter-name>
+    <filter-class>com.maven.mavendoc.MavenDocProxyFilter</filter-class>
+
+    <init-param>
+        <param-name>apiKey</param-name>
+        <param-value>COLE_AQUI_SUA_API_KEY</param-value>
+    </init-param>
+
+    <init-param>
+        <param-name>environment</param-name>
+        <param-value>prod</param-value>
+    </init-param>
+
+    <init-param>
+        <param-name>exceptions</param-name>
+        <param-value></param-value>
+    </init-param>
+
+    <init-param>
+        <param-name>failureMode</param-name>
+        <param-value>closed</param-value>
+    </init-param>
+
+    <!-- Opcionais (pode deixar em branco):
+    <init-param>
+        <param-name>saltSecret</param-name>
+        <param-value></param-value>
+    </init-param>
+    <init-param>
+        <param-name>cacheTtlSeconds</param-name>
+        <param-value>43200</param-value>
+    </init-param>
+    -->
+</filter>
+
+<filter-mapping>
+    <filter-name>MavenDocProxyFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>

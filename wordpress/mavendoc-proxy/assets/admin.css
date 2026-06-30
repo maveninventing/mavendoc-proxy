@@ -1,0 +1,25 @@
+/* MavenDoc Proxy — estilos do painel */
+
+.mavendoc-wrap .mavendoc-badge {
+	display: inline-block;
+	background: #0b3d91;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .5px;
+	padding: 2px 8px;
+	border-radius: 4px;
+	vertical-align: middle;
+	margin-right: 6px;
+}
+
+.mavendoc-wrap .mavendoc-result {
+	display: inline-block;
+	margin-left: 10px;
+	font-weight: 600;
+}
+
+.mavendoc-wrap .mavendoc-result.ok  { color: #1a7f37; }
+.mavendoc-wrap .mavendoc-result.err { color: #b32d2e; }
+
+.mavendoc-wrap textarea.code { font-family: Consolas, Monaco, monospace; }

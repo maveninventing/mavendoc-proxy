@@ -1,0 +1,31 @@
+# =====================================================================
+#  MavenDoc Proxy — bloqueio de acesso direto a PDFs (WordPress + Apache)
+# ---------------------------------------------------------------------
+#  PARA QUE SERVE:
+#  O plugin do WordPress reescreve os links das páginas para o público
+#  sempre ver o PDF anonimizado. Mas a URL DIRETA do arquivo
+#  (ex.: /wp-content/uploads/2026/01/contrato.pdf) ainda entrega o
+#  original, pois o Apache serve esse arquivo sem passar pelo WordPress.
+#
+#  Este arquivo fecha essa porta: todo acesso direto a um .pdf dentro da
+#  pasta de uploads passa a ser tratado pelo plugin (que anonimiza).
+#
+#  ONDE COLOCAR:
+#  Salve este conteúdo como ".htaccess" DENTRO da pasta de uploads do
+#  WordPress (normalmente:  wp-content/uploads/.htaccess ).
+#  Passo a passo no apache/MANUAL-APACHE.md (seção "Bloquear acesso direto").
+#
+#  OBS: use apenas em sites WordPress com o plugin MavenDoc ativo. Para
+#  sites SEM WordPress, use o apache/mavendoc-proxy.conf.
+# =====================================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Já está em fluxo do proxy? Não reescreve de novo.
+    RewriteCond %{QUERY_STRING} !mavendoc_proxy= [NC]
+
+    # Qualquer .pdf / .PDF acessado diretamente -> entra no fluxo do
+    # plugin (modo "upload"), repassando o caminho relativo do arquivo.
+    RewriteRule ^(.+\.pdf)$ /index.php?mavendoc_proxy=upload&file=$1 [L,QSA,NC]
+</IfModule>
